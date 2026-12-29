@@ -1,0 +1,98 @@
+:root { --gs-accent:#155ed0; --gs-radius:8px; --gs-navy:#0b2940; --content-width:min(1136px,91%); --hextra-max-navbar-width:1190px }
+.hextra-nav-container nav { width:var(--content-width); margin:auto; padding-inline:0 }
+.hextra-nav-container nav>a:first-child img { height:20px; width:auto; margin:0 }
+#content { width:100%; min-width:0; color:#15243a; padding-bottom:60px }
+.opening { display:grid; grid-template-columns:1.04fr 1fr; align-items:center; gap:4%;
+  padding:38px max(4.5%, (100% - 1136px)/2) 46px }
+.opening h1 { display:flex; align-items:center; font-size:clamp(54px,6.1vw,86px) }
+.opening h1 img { width:min(100%,5.35em); height:auto; margin:0 }
+.opening p { color:#43536a; font-size:clamp(19px,1.85vw,25px); margin:22px 0 34px; line-height:1.5; letter-spacing:-.015em; max-width:22em; text-wrap:balance }
+.gs-actions .gs-guide { color:#253950 }
+.gs-picker { grid-template-columns:repeat(4,1fr); gap:8px; margin:auto; width:min(100%,440px) }
+.gs-picker label { grid-row:2; color:#000; font-size:14px; font-weight:560; border-bottom:2px solid #e6ebf0; padding:10px 0 }
+.gs-picker label span { display:none }
+.gs-picker label small { font-size:inherit }
+.gs-picker label:hover { background:#f7f9fc }
+.gs-picker input:checked + label { border-color:var(--gs-accent); color:var(--gs-accent) }
+.gs-picker .gs-preview { grid-column:1/-1; grid-row:1; color:var(--gs-accent); font-size:15px; font-weight:530 }
+.gs-picker .gs-preview img { width:min(100%,410px); margin-bottom:0 }
+#documentation,.hextra-splash #examples { width:var(--content-width); margin:auto; padding-top:32px }
+.hextra #documentation,.hextra-splash #documentation { border-top:1px solid #e0e6ed }
+#documentation h2,.hextra-splash #examples h2 { font-size:26px; font-weight:690; letter-spacing:-.035em; margin-bottom:24px }
+.chapters { display:grid; gap:48px; grid-template-columns:repeat(3,1fr) }
+.chapters a { display:grid; grid-template-columns:auto 1fr; gap:6px 13px; align-content:start }
+.chapters .gs-icon { width:22px; height:22px; color:var(--gs-accent) }
+.chapters strong { font-weight:630; font-size:17px }
+.chapters a>span { color:#56667c; font-size:15px; line-height:1.55; grid-column:2; text-wrap:balance; max-width:20em }
+.chapters .term { white-space:nowrap }
+.chapters a:hover strong { color:var(--gs-accent); text-decoration:underline }
+
+/* Ananke's navy and screen blend, using the original GameSeer figure exports. */
+:is(.hextra-night,.hextra-splash) .opening { color:white; background:var(--gs-navy); --gs-line:#7791a5 }
+:is(.hextra-night,.hextra-splash) .opening h1 img { background:white; padding:.15em .24em; border-radius:8px }
+:is(.hextra-night,.hextra-splash) .intro p { color:#deedf9 }
+:is(.hextra-night,.hextra-splash) .gs-guide { color:white }
+:is(.hextra-night,.hextra-split) .gs-preview img,.hextra-splash .opening::after {
+  filter:invert(1) hue-rotate(168deg) brightness(1.7); mix-blend-mode:screen;
+}
+:is(.hextra-night,.hextra-split) .gs-preview { color:white }
+:is(.hextra-night,.hextra-split) .gs-picker label { color:#c6d9e7; border-color:#36556d }
+:is(.hextra-night,.hextra-split) .gs-picker label:hover { background:#153850 }
+:is(.hextra-night,.hextra-split) .gs-picker input:checked + label { color:#65dcff; border-color:currentColor }
+.hextra-night .opening,.hextra-split .opening { padding-block:22px 38px }
+.hextra-split .opening { background:linear-gradient(to right,white 52%,var(--gs-navy) 52%) }
+.hextra-split .gs-picker { width:min(96%,440px); margin-right:0 }
+.hextra-split .gs-preview img { width:min(96%,410px) }
+
+/* The wide splash carries the same background into Hextra's navigation. */
+body:has(.hextra-splash) .hextra-nav-container-blur { background:var(--gs-navy); box-shadow:none }
+body:has(.hextra-splash) .hextra-nav-container :is(a,button) { color:white }
+body:has(.hextra-splash) nav>a:first-child { padding:6px 10px; background:white; border-radius:5px }
+body:has(.hextra-splash) nav>a:not(:first-child):hover { text-decoration:underline; text-underline-offset:4px }
+.hextra-splash .opening { position:relative; isolation:isolate; overflow:hidden; padding-block:58px 72px }
+.hextra-splash .opening::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.8;
+  background:url(../good-rps.png) no-repeat calc(50% + min(26vw,310px)) 18% / auto 155% }
+.hextra-splash #examples { padding-block:24px }
+.hextra-splash #examples h2 { margin-bottom:15px }
+.hextra-splash .gs-plots a { display:grid; grid-template-columns:36% 1fr; gap:3px 12px; text-align:left }
+.hextra-splash .gs-plots img { grid-row:1/3; margin:0 }
+.hextra-splash .gs-plots span { align-self:end; font-weight:620 }
+.hextra-splash .gs-plots small { align-self:start; margin-top:0; color:#43536a; opacity:1 }
+.hextra-splash #documentation { padding-top:23px }
+@media(min-width:1121px) {
+  .hextra-splash .gs-plots { grid-template-columns:repeat(3,1fr) 1.14fr }
+}
+@media(max-width:1120px) {
+  .hextra-splash .gs-plots a { font-size:15px; gap:4px 8px }
+  .chapters { gap:28px }
+}
+@media(min-width:851px) {
+  .hextra .intro p { min-width:21.5em }
+}
+@media(max-width:850px) {
+  .opening { grid-template-columns:1fr; gap:12px; text-align:center; padding-block:40px 35px }
+  .opening h1 { justify-content:center; font-size:min(15vw,62px) }
+  .opening p { margin:15px auto 22px }
+  .gs-actions { justify-content:center }
+  .gs-picker .gs-preview img { width:min(87%,320px) }
+  .chapters { grid-template-columns:1fr; gap:24px }
+  .hextra-night .opening { padding-block:40px 28px }
+  .hextra-split .opening { background:white; gap:32px; padding:36px 0 0 }
+  .hextra-split .intro { padding-inline:4.5% }
+  .hextra-split .gs-picker { width:100%; background:var(--gs-navy); padding:16px max(4.5%, (100% - 440px)/2) 24px }
+  .hextra-splash .opening { padding-block:32px 0 }
+  .hextra-splash .opening::after { position:static; height:min(50vw,210px); background-size:min(70vw,294px); background-position:center 8% }
+  .hextra-splash .gs-plots { grid-template-columns:1fr 1fr }
+  .hextra-splash .gs-plots a { grid-template-columns:min(38%,95px) 1fr }
+  .hextra-splash .gs-plots span { overflow-wrap:anywhere }
+}
+@media(max-width:450px) {
+  .opening p { font-size:clamp(17px,4.7vw,19px) }
+  .gs-actions a { padding-inline:10px; gap:6px }
+  .hextra-splash .gs-plots a { display:flex; text-align:center }
+  .hextra-splash .gs-plots img { width:min(100%,130px) }
+  .hextra-splash .gs-plots span,.hextra-splash .gs-plots small { align-self:center }
+}
+@media(max-width:340px) {
+  .gs-actions a { font-size:14px; padding-inline:8px }
+}

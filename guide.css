@@ -1,0 +1,82 @@
+.hextra .gs-overview { min-height:min(930px,100svh - var(--hextra-navbar-height)); padding-bottom:60px }
+#guide {
+  --offset:calc(var(--hextra-navbar-height) + 32px);
+  width:var(--content-width); margin:auto; padding-top:32px; border-top:1px solid #e0e6ed;
+  scroll-margin-top:var(--hextra-navbar-height); outline:none;
+  display:grid; grid-template-columns:clamp(218px,22vw,260px) minmax(0,800px);
+  column-gap:clamp(32px,5vw,68px); align-items:start;
+}
+.guide-index { position:sticky; top:var(--offset); font-size:14px; line-height:1.45 }
+.guide-label,.guide-toggle { display:flex; align-items:center; gap:9px; font-size:16px; font-weight:650; padding:9px 0 }
+.guide-label .gs-icon,.guide-toggle .gs-icon { color:var(--gs-accent); width:20px; height:20px }
+.guide-toggle { display:none }
+#guide-contents { overflow-y:auto; max-height:calc(100dvh - var(--offset) - 70px); margin-top:10px; padding-right:4px; letter-spacing:-.01em }
+#guide-contents a { display:block; padding:7px 10px; border-radius:6px; color:#242a33; font-weight:550 }
+#guide-contents ul ul { border-left:1px solid #dfe5ec; margin:4px 0 4px 10px; padding-left:8px }
+#guide-contents ul ul a { color:#4b5563; font-weight:430 }
+#guide-contents a:hover { background:#f6f7f9 }
+#guide-contents a[aria-current] { color:var(--gs-accent); background:#edf4ff; font-weight:600 }
+
+.guide-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  border-bottom:1px solid #e0e6ed; padding-bottom:22px }
+#guide-title { font-size:clamp(32px,3vw,40px); line-height:1.15; font-weight:720; letter-spacing:-.04em }
+.guide-head .gs-actions a { padding:8px 13px; font-size:14px; min-height:38px }
+#guide .content { font-size:16px; color:#282f3a; overflow-wrap:anywhere }
+#guide .content section { scroll-margin-top:var(--offset) }
+#guide .content h3,#guide .content h4 { line-height:1.3; color:#15243a; letter-spacing:-.03em; font-weight:660 }
+#guide .content h3 { font-size:26px; margin:34px 0 14px }
+#guide .content h4 { font-size:22px; margin:44px 0 14px; padding-bottom:10px; border-bottom:1px solid #e0e6ed }
+#guide .content p,#guide .content ol { margin:14px 0; line-height:1.7; text-wrap:pretty }
+#guide .content ol { padding-left:1.5em }
+#guide .content li { margin:.5em 0 }
+#guide .content a,#guide footer a { color:var(--gs-accent); text-underline-offset:3px }
+#guide .content :is(h3,h4) a { margin-left:.35em; opacity:0; text-decoration:none; font-weight:450 }
+#guide .content :is(h3,h4):hover a,#guide .content :is(h3,h4) a:focus-visible { opacity:1 }
+#guide .content img { display:block; height:auto; max-width:100%; margin:auto }
+#guide .columns { display:flex; justify-content:space-between; align-items:center }
+#guide .column { min-width:0 }
+#guide #games { display:grid; grid-template-columns:1fr 1fr; gap:0 16px }
+#games>h3,#games>p { grid-column:1/-1 }
+#guide #games>h3 { margin-top:20px }
+#guide #games>p { margin:0 0 8px }
+#guide .examples { align-items:start; gap:16px }
+#guide .example { display:block; font-size:14px; font-weight:550; text-align:center; text-decoration:none; text-wrap:balance }
+#guide .example img { width:100%!important; max-width:180px }
+#guide .example span { display:block; line-height:1.4; margin-top:10px }
+#guide .example:hover span,#guide footer a:hover { text-decoration:underline }
+#guide .zoom { display:block; max-width:100%; margin:22px auto; cursor:zoom-in }
+#guide .zoom img { width:100% }
+#guide .content blockquote { margin:20px 0; padding-left:18px; border-color:#cdd6e0; font-style:normal }
+#guide .content pre { margin-top:12px; padding:18px; background:#f6f8fb; border:1px solid #e0e6ed; border-radius:8px }
+#guide .content pre code { white-space:pre-wrap; overflow-wrap:anywhere; background:transparent; font-size:14px }
+#guide footer { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; justify-content:space-between;
+  color:#56667c; font-size:14px; border-top:1px solid #e0e6ed; margin-top:42px; padding-top:18px }
+.copyleft { display:inline-block; transform:scaleX(-1) }
+#guide dialog { margin:auto; max-width:96vw; max-height:96dvh; padding:12px; border-radius:10px; cursor:zoom-out; background:white }
+#guide dialog::backdrop { background:#11182799 }
+#guide dialog button { display:block; margin:0 0 10px auto; color:var(--gs-accent); cursor:pointer }
+#guide dialog img { max-height:82dvh; object-fit:contain; margin:auto }
+body:has(#guide dialog[open]) { overflow:hidden }
+
+@media(max-width:899px) {
+  #guide #games { grid-template-columns:1fr }
+}
+@media(max-width:800px) {
+  #guide { --offset:calc(var(--hextra-navbar-height) + 72px); display:block; padding-top:0 }
+  .guide-index { z-index:5; top:var(--hextra-navbar-height); background:white; border-bottom:1px solid #e0e6ed }
+  .guide-label { display:none }
+  .guide-toggle { display:flex; width:100%; padding:14px 0; cursor:pointer }
+  .guide-toggle svg:last-child { width:16px; margin-left:auto }
+  .guide-toggle[aria-expanded=true] svg:last-child { transform:rotate(180deg) }
+  .guide-toggle[aria-expanded=false]+nav { display:none }
+  .guide-toggle[aria-expanded=true]+nav { position:absolute; inset:100% 0 auto; margin:0; background:white;
+    box-shadow:0 12px 20px #11182714; padding-bottom:12px; max-height:calc(100dvh - var(--offset)) }
+  .guide-head { padding:24px 0 18px }
+  #guide .content h3 { font-size:23px; margin-top:26px }
+}
+@media(max-width:640px) {
+  #guide .columns:not(.examples) { display:block }
+  #guide .columns:not(.examples) .column { width:100%!important }
+  #guide .zoom { width:100%!important; max-width:380px }
+  #guide .content pre { padding:12px }
+}

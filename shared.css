@@ -1,0 +1,28 @@
+.gs-icon { display:inline-block; width:1.04em; height:1.04em; flex:none; vertical-align:-.13em }
+.gs-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.gs-actions a { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px;
+  min-height:44px; box-sizing:border-box; font-size:15px; font-weight:550; line-height:1.35; text-decoration:none;
+  color:var(--gs-accent,#1859b4); border:1px solid var(--gs-line,#cdd6e0); border-radius:var(--gs-radius,6px) }
+.gs-actions .gs-launch { background:var(--gs-accent,#1859b4); color:var(--gs-on,white); border-color:transparent }
+.gs-actions a:hover { box-shadow:inset 0 0 0 1px currentColor }
+.gs-actions .gs-launch:hover { filter:brightness(1.13) }
+.gs-plots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px }
+.gs-plots a { display:flex; flex-direction:column; align-items:center; text-decoration:none; text-align:center;
+  line-height:1.3; color:inherit; font-size:16px; font-weight:500; text-wrap:balance }
+.gs-plots a:hover span,.gs-preview:hover span { text-decoration:underline; text-underline-offset:3px }
+.gs-plots small { font-size:.85em; font-weight:400; margin-top:4px; opacity:.8 }
+.gs-plots img,.gs-preview img { width:100%; display:block; height:auto; border:0; margin:0 auto 10px }
+.gs-picker { margin:0; padding:0; display:grid; min-width:0; border:0; position:relative }
+.gs-picker input,.gs-picker legend { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; padding:0; margin:0 }
+.gs-picker label { display:flex; align-items:center; justify-content:center; cursor:pointer }
+.gs-picker input:focus-visible + label { outline:2px solid currentColor; outline-offset:3px }
+.gs-picker .gs-preview { display:none; text-align:center; text-decoration:none }
+.gs-picker .gs-preview span { align-items:center; justify-content:center; gap:6px; display:flex }
+.gs-picker input:checked + label + .gs-preview { display:block }
+:where(#examples,#documentation,#instructions) { scroll-margin-block-start:90px }
+@media (max-width:680px) {
+  .gs-plots { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 10px }
+  .gs-plots a { font-size:15px }
+  .gs-actions { gap:8px }
+  .gs-actions a { padding-inline:12px }
+}

@@ -1,0 +1,427 @@
+<!DOCTYPE html><html class="light" lang="en" dir="ltr" itemscope itemtype="https://schema.org/WebPage"><head>
+	<meta name="generator" content="Hugo 0.166.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<title>GameSeer</title>
+  <meta name="description" content="A browser-based application for visualizing game-theoretic learning algorithms and dynamics" /><link rel="canonical" href="https://gameseer-app.github.io/" />
+
+<meta property="og:title" content="GameSeer">
+<meta
+  property="og:description"
+  content="A browser-based application for visualizing game-theoretic learning algorithms and dynamics">
+<meta
+  property="og:type"
+  content="website">
+<meta property="og:url" content="https://gameseer-app.github.io/">
+
+
+	<meta itemprop="name" content="GameSeer">
+	<meta itemprop="description" content="A browser-based application for visualizing game-theoretic learning algorithms and dynamics">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="GameSeer">
+	<meta name="twitter:description" content="A browser-based application for visualizing game-theoretic learning algorithms and dynamics">
+
+    <link rel="preload" href="/css/compiled/main.min.ff19c657250e1630cd3008bb1f7ded8de44a64471a111bbeb4a6b376d86d2faa.css" as="style" integrity="sha256-/xnGVyUOFjDNMAi7H33tjeRKZEcaERu&#43;tKazdthtL6o=" />
+    <link href="/css/compiled/main.min.ff19c657250e1630cd3008bb1f7ded8de44a64471a111bbeb4a6b376d86d2faa.css" rel="stylesheet" integrity="sha256-/xnGVyUOFjDNMAi7H33tjeRKZEcaERu&#43;tKazdthtL6o=" />
+
+  
+
+
+
+
+
+
+<script src="/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  <link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="/guide.js"></script>
+<script defer src="/links.js"></script>
+</head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:start-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:me-auto" href="/">
+    <img class="hx:me-2 hx:block hx:dark:hidden" src="/gameseer.svg" alt="GameSeer" height="20" width="137" />
+    <img class="hx:me-2 hx:hidden hx:dark:block" src="/gameseer.svg" alt="GameSeer" height="20" width="137" />
+</a>
+<a
+  title=""
+  href="#examples"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ms-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Examples</span>
+</a><a
+  title=""
+  href="#documentation"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ms-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Documentation</span>
+</a><a
+  title=""
+  href="#terms-of-use"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ms-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Terms of use</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-me-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+
+
+<div class="hx:flex">
+  <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      <li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="#examples"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Examples</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="#documentation"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="#terms-of-use"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Terms of use</span>
+    </a>
+  </div></li>
+    </ul>
+
+    </div>
+  
+  </aside>
+  <main id="content" class="hextra">
+    <div class="gs-overview">
+      <div class="opening">
+        <section class="intro">
+          <h1><img src="gameseer.svg" alt="GameSeer" width="738" height="108"></h1>
+          <p>A browser‑based application for visualizing game‑theoretic learning algorithms and dynamics</p>
+          <div class="gs-actions">
+  <a class="gs-launch" href="app/">Launch GameSeer</a>
+  <a class="gs-guide" href="#guide"><svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+ User’s Guide</a>
+  
+</div>
+
+        </section>
+        
+          <fieldset class="gs-picker" id="examples">
+  <legend>Examples under replicator dynamics</legend>
+  <input type="radio" name="example" id="matching-pennies" >
+  <label for="matching-pennies"><span>Matching Pennies</span><small>2 × 2</small></label>
+  <a class="gs-preview" href="app/?portrait=matching-pennies" aria-label="Open Matching Pennies in GameSeer">
+    <img src="portraits/matching-pennies.png" width="1181" height="1181" alt="Closed orbits around the central Nash equilibrium.">
+    <span>Matching Pennies</span>
+  </a>
+  <input type="radio" name="example" id="costly-signaling" >
+  <label for="costly-signaling"><span>Costly Signaling</span><small>3 × 2</small></label>
+  <a class="gs-preview" href="app/?portrait=costly-signaling" aria-label="Open Costly Signaling in GameSeer">
+    <img src="portraits/costly-signaling.png" width="1181" height="1181" alt="Trajectories in a triangular prism. A red point and a red segment mark the Nash equilibria.">
+    <span>Costly Signaling</span>
+  </a>
+  <input type="radio" name="example" id="jordans-matching-pennies" checked>
+  <label for="jordans-matching-pennies"><span>Jordan’s Matching Pennies</span><small>2 × 2 × 2</small></label>
+  <a class="gs-preview" href="app/?portrait=jordans-matching-pennies" aria-label="Open Jordan’s Matching Pennies in GameSeer">
+    <img src="portraits/jordans-matching-pennies.png" width="1181" height="1181" alt="Orbits spiral out toward the edges of the cube. The red point at the center is the Nash equilibrium.">
+    <span>Jordan’s Matching Pennies</span>
+  </a>
+  <input type="radio" name="example" id="good-rps" >
+  <label for="good-rps"><span>Good RPS</span><small>3 × 3</small></label>
+  <a class="gs-preview" href="app/?portrait=good-rps" aria-label="Open Good RPS in GameSeer">
+    <img src="portraits/good-rps.png" width="1181" height="1181" alt="Strategy shares spiral toward the equilibrium at the center of the triangle.">
+    <span>Good RPS</span>
+  </a>
+</fieldset>
+
+        
+      </div>
+      
+      <section id="documentation">
+        <h2>Documentation</h2>
+        <div class="chapters">
+          <a href="#payoffs"><svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
+
+            <strong>Games and payoffs</strong><span>Choose a preset or enter your own game matrix.</span></a>
+          <a href="#dynamics"><svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15c4 0 5-7 9-7h4M6 9c6 0 7 7 13 7"/></svg>
+
+            <strong>Learning dynamics</strong><span>Select dynamics, <span class="term">initial points</span>, highlights, and more.</span></a>
+          <a href="#export"><svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V16M6 10L12 16L18 10M4 17V21H20V17"/></svg>
+
+            <strong>Figures and data</strong><span>Export raw data and publication-ready plots.</span></a>
+        </div>
+      </section>
+    </div>
+    
+<section id="guide" aria-labelledby="guide-title" tabindex="-1">
+  <aside class="guide-index">
+    <div class="guide-label"><svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+ Contents</div>
+    <button class="guide-toggle" type="button" aria-controls="guide-contents">
+      <svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+ Contents
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <nav id="guide-contents" class="hextra-scrollbar" aria-label="Guide contents">
+      <ul>
+<li><a href="#gameseer" id="toc-gameseer">What is GameSeer?</a></li>
+<li><a href="#games" id="toc-games">What can I plot?</a></li>
+<li><a href="#using" id="toc-using">How do I use GameSeer?</a>
+<ul>
+<li><a href="#payoffs" id="toc-payoffs">Game Panel</a></li>
+<li><a href="#points" id="toc-points">Initial Points</a></li>
+<li><a href="#dynamics" id="toc-dynamics">Dynamics &amp; Calculations</a></li>
+<li><a href="#analysis" id="toc-analysis">Equilibria &amp; Rest Points</a></li>
+<li><a href="#animation" id="toc-animation">Animation</a></li>
+<li><a href="#labels" id="toc-labels">Plot Labels</a></li>
+<li><a href="#display" id="toc-display">Display</a></li>
+<li><a href="#save" id="toc-save">Saving and Opening a Game</a></li>
+<li><a href="#export" id="toc-export">Exporting the Graph</a></li>
+<li><a href="#data" id="toc-data">Exporting the Data</a></li>
+</ul></li>
+<li><a href="#terms-of-use" id="toc-terms-of-use">Terms of Use and Citation</a></li>
+</ul>
+    </nav>
+  </aside>
+  <article>
+    <header class="guide-head">
+      <h2 id="guide-title">User’s Guide</h2>
+      <div class="gs-actions">
+        <a href="guide/GameSeer.pdf" download="GameSeer.pdf" aria-label="Download PDF"><svg class="gs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V16M6 10L12 16L18 10M4 17V21H20V17"/></svg>
+ PDF</a>
+        <a class="gs-launch" href="app/">Launch GameSeer</a>
+      </div>
+    </header>
+    <div class="content">
+      
+<section id="gameseer" class="level1">
+<h3>What is GameSeer?</h3>
+<p>GameSeer is a tool for visualizing game-theoretic learning algorithms and dynamics. It is intended for students, researchers and instructors who would like to experiment with different games and algorithms or generate publication-ready plots.</p>
+<p>GameSeer works directly in your browser. So, even if you’ve never used Python, JavaScript or Mathematica, you should be able to generate fully editable and customizable phase portraits quickly and painlessly.</p>
+<p>You can enter your own payoffs or open a saved game, compare different learning dynamics, animate the resulting trajectories and export your plots as PDF, SVG or PNG.</p>
+</section>
+<section id="games" class="level1">
+<h3>What can I plot?</h3>
+<p>Click on a plot to open the corresponding game in GameSeer. The examples below show the replicator dynamics (light blue orbits plus violet highlight) in four different games (Nash equilibria in red, replicator rest points in blue).</p>
+<div class="columns examples">
+<div class="column" style="width:48%;">
+<p><a class="example" target="_blank" rel="noopener" href="app/?portrait=matching-pennies" title="Open this game in GameSeer"><img role="img" aria-label="Matching Pennies (2×2) under the replicator dynamics." src="guide/matching-pennies.png" loading="lazy" width="1181" height="1181" class="img-fluid" style="width:74.0%" alt="Matching Pennies (2×2) under the replicator dynamics."><span>Matching Pennies (2×2)</span></a></p>
+</div><div class="column" style="width:48%;">
+<p><a class="example" target="_blank" rel="noopener" href="app/?portrait=costly-signaling" title="Open this game in GameSeer"><img role="img" aria-label="Costly Signaling (3×2) under the replicator dynamics. The red segment and the isolated red point mark Nash equilibria." src="guide/costly-signaling.png" loading="lazy" width="1181" height="1181" class="img-fluid" style="width:74.0%" alt="Costly Signaling (3×2) under the replicator dynamics. The red segment and the isolated red point mark Nash equilibria."><span>Costly Signaling (3×2)</span></a></p>
+</div>
+</div>
+<div class="columns examples">
+<div class="column" style="width:48%;">
+<p><a class="example" target="_blank" rel="noopener" href="app/?portrait=jordans-matching-pennies" title="Open this game in GameSeer"><img role="img" aria-label="Jordan’s Matching Pennies (2×2×2) under the replicator dynamics. The Nash equilibrium is at the center of the cube." src="guide/jordans-matching-pennies.png" loading="lazy" width="1181" height="1181" class="img-fluid" style="width:74.0%" alt="Jordan’s Matching Pennies (2×2×2) under the replicator dynamics. The Nash equilibrium is at the center of the cube."><span>Jordan’s Matching Pennies (2×2×2)</span></a></p>
+</div><div class="column" style="width:48%;">
+<p><a class="example" target="_blank" rel="noopener" href="app/?portrait=good-rps" title="Open this game in GameSeer"><img role="img" aria-label="Good RPS (3×3 symmetric) under the replicator dynamics. The orbits spiral toward the center of the triangle." src="guide/good-rps.png" loading="lazy" width="1181" height="1181" class="img-fluid" style="width:74.0%" alt="Good RPS (3×3 symmetric) under the replicator dynamics. The orbits spiral toward the center of the triangle."><span>Good RPS (3×3)</span></a></p>
+</div>
+</div>
+</section>
+<section id="using" class="level1">
+<h3>How do I use GameSeer?</h3>
+<p>First off, open <a href="app/">GameSeer</a> in your browser. You don’t need to install anything.</p>
+<p>The first time you launch GameSeer, you should see Jordan’s Matching Pennies with the “Layout” panel to the right of the graph. If you’ve used GameSeer before, you may find your last game waiting for you.</p>
+<p>To reproduce the screen below, open <a href="app/?portrait=jordans-matching-pennies">Jordan’s Matching Pennies</a> and click on “Plot”.</p>
+<p><img role="img" aria-label="GameSeer with Jordan’s Matching Pennies selected. The phase portrait and playback controls are on the left. The payoff matrix, dynamics and initial point are on the right." src="guide/workspace.png" loading="lazy" width="2530" height="1600" class="img-fluid" style="width:100.0%" alt="GameSeer with Jordan’s Matching Pennies selected. The phase portrait and playback controls are on the left. The payoff matrix, dynamics and initial point are on the right."></p>
+<p>The three sliders under “Initial point” give the probabilities with which the players choose Bottom, Right and Back. Move one of them and click the play button below the graph. The violet dot follows the orbit starting at the point you chose.</p>
+<p>You can also get the payoff tables shown above by clicking on “Plot” → “Games” → “2×2×2” → “Jordan’s Matching Pennies”. Selecting a game this way keeps your choice of dynamics.</p>
+<p>To get back to this guide without closing your game, click on “Help” next to “Save”.</p>
+<p>“Plot” → “Reset” → “Reset all” takes you back to Jordan’s Matching Pennies. Save any games you’d like to keep first. This clears your edits, initial points and formatting.</p>
+<section id="payoffs" class="level2">
+<h4 class="anchored">Game Panel</h4>
+<p>Click on “Plot” → “Games” and choose a game type. Select an example or click on “New game”, enter a name and the payoffs, and click on “Create game”.</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img role="img" aria-label="The four game types and the New game button." src="guide/games.png" loading="lazy" width="828" height="740" class="img-fluid" style="width:100.0%" alt="The four game types and the New game button."></p>
+</div><div class="column" style="width:48%;">
+<p><img role="img" aria-label="The Front and Back payoff tables of Jordan’s Matching Pennies, with the three players’ payoffs in each cell." src="guide/payoffs.png" loading="lazy" width="828" height="514" class="img-fluid" style="width:100.0%" alt="The Front and Back payoff tables of Jordan’s Matching Pennies, with the three players’ payoffs in each cell."></p>
+</div>
+</div>
+<p>For a 2×2 or a 3×2 game, Player 1 chooses the row and Player 2 the column. The first entry in each cell is Player 1’s payoff and the second is Player 2’s.</p>
+<p>For a 2×2×2 game, Player 3 chooses the table, “Front” or “Back”. For instance, if the players choose Top, Left and Front in the game shown above, their payoffs are 1, 1 and −1, respectively.</p>
+<p>For a 3×3 symmetric game, enter one matrix. Row <em>i</em>, column <em>j</em> gives the payoff of strategy <em>i</em> against strategy <em>j</em>. The matrix itself need not be symmetric. In “Good RPS”, for instance, strategy 1 earns −0.5 against strategy 2, while strategy 2 earns 1 against strategy 1.</p>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><img role="img" aria-label="The payoff editor showing the game name and Player 1’s entries for Front and Back." src="guide/edit.png" loading="lazy" width="828" height="788" class="img-fluid" style="width:100.0%" alt="The payoff editor showing the game name and Player 1’s entries for Front and Back."></p>
+</div><div class="column" style="width:53%;">
+<p>Click on “Edit” next to “Payoff matrix”. To change Player 1’s payoff for Top, Left and Front, edit the 1 at the top left of the “Front” table. Scroll down for Players 2 and 3.</p>
+<p>Enter numbers between −999 and 999. Click “Apply” to see the new graph or “Cancel” to discard your changes.</p>
+</div>
+</div>
+<p>“Randomize” fills the tables with integers from −4 to 4. An asterisk marks an example whose payoffs you’ve changed. To restore it, click “Preset” and then “Apply”. For your own game, “Revert” undoes the changes made since opening the editor.</p>
+</section>
+<section id="points" class="level2">
+<h4 class="anchored">Initial Points</h4>
+<p><img role="img" aria-label="The highlighted orbit starts at (0.36, 0.75, 0.65) in Jordan’s Matching Pennies." src="guide/point.png" loading="lazy" width="828" height="414" class="img-fluid" style="width:46.0%" alt="The highlighted orbit starts at (0.36, 0.75, 0.65) in Jordan’s Matching Pennies."></p>
+<p>Click on “Settings” next to “Initial point”, or go to “Plot” → “Points”. Move the sliders, type in the coordinates you’d like, or click on “Random”. You can also click to select a point in the square or the simplex. Clicking and dragging in the cube or prism rotates your viewpoint.</p>
+<ol type="1">
+<li><em>Square.</em> <em>x</em> and <em>y</em> are the probabilities of Bottom and Right.</li>
+<li><em>Prism.</em> <em>p</em> and <em>q</em> are the probabilities of Top and Middle. The remaining probability goes to Bottom. <em>y</em> is the probability of Right.</li>
+<li><em>Cube.</em> <em>x</em>, <em>y</em> and <em>z</em> are the probabilities of Bottom, Right and Back.</li>
+<li><em>Triangle.</em> The shares <em>p</em>, <em>q</em> and <em>r</em> of Top, Middle and Bottom must add up to 1.</li>
+</ol>
+<p>For a single orbit, select “Highlighted point only” under “Additional initial points”. “Example points” gives the set supplied with the game. You also have the following options:</p>
+<ol type="1">
+<li>“Regular grid”. Enter the spacing in each direction (up to 48 points in all).</li>
+<li>“Interior grid”. The spacing is twice the value you enter. For instance, with <em>dx</em> and <em>dy</em> both set to 0.1, the coordinates are 0.1, 0.3, 0.5, 0.7 and 0.9.</li>
+<li>“Random points”. Set “Count” (up to 40). Click “Resample” for a new set or reuse the same “Seed” to recover a set.</li>
+<li>“Custom list”. Enter up to 40 points, one per line, in the order shown above the box.</li>
+</ol>
+<div class="columns">
+<div class="column" style="width:43%;">
+<p><img role="img" aria-label="Custom list for a cube, with Add current, Apply list and Use point." src="guide/list.png" loading="lazy" width="828" height="736" class="img-fluid" style="width:100.0%" alt="Custom list for a cube, with Add current, Apply list and Use point."></p>
+</div><div class="column" style="width:52%;">
+<p>For the cube, for instance, type <code>0.2, 0.3, 0.4</code>. “Add current” appends the highlighted point. “Edit as a list” lets you edit up to 40 generated points.</p>
+<p>To follow one of these orbits, select its starting point under “Highlight a point” and click “Use point”. The eye next to “Additional initial points” shows or hides the markers.</p>
+</div>
+</div>
+<p><strong>IMPORTANT.</strong> Click “Apply list” before calculating or saving your game.</p>
+</section>
+<section id="dynamics" class="level2">
+<h4 class="anchored">Dynamics &amp; Calculations</h4>
+<p>Click on “Plot” → “Dynamics”, or on “Settings” next to “Dynamics” in the “Game” panel. Choose “Continuous” to integrate the equations of motion or “Discrete” to iterate a learning rule.</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img role="img" aria-label="Continuous time with Replicator selected, a time horizon of 20 and 400 samples." src="guide/flow.png" loading="lazy" width="828" height="544" class="img-fluid" style="width:100.0%" alt="Continuous time with Replicator selected, a time horizon of 20 and 400 samples."></p>
+</div><div class="column" style="width:48%;">
+<p><img role="img" aria-label="Discrete time with FTRL selected, step size 0.15, 160 iterations and zero noise." src="guide/steps.png" loading="lazy" width="828" height="678" class="img-fluid" style="width:100.0%" alt="Discrete time with FTRL selected, step size 0.15, 160 iterations and zero noise."></p>
+</div>
+</div>
+<p>If you choose “Continuous”, you have the following controls.</p>
+<ol type="1">
+<li>Choose the dynamics from the menu. The equations appear under “Equations of motion”.</li>
+<li>For “Replicator”, “Smith” and “BNN” (Brown–von Neumann–Nash), you can go straight to the time settings.</li>
+<li>For “Regularized Replicator”, enter the “Regularization weight λ”. Setting it to zero gives the ordinary replicator dynamics. For “Imitative Logit” and “Logit”, set the “Temperature T” between 0.01 and 100.</li>
+<li>“Time horizon” tells GameSeer how long to follow the solution. “Samples” divides this time into equal intervals for plotting and export. Here you get the initial point and 400 more points up to time 20. Try “Games” → “3×2” → “Costly Signaling” with a time horizon of 60.</li>
+</ol>
+<p>“Custom” lets you type in and save the components of a vector field. GameSeer does not yet evaluate these expressions.</p>
+<p>If you choose “Discrete”, proceed as follows.</p>
+<ol type="1">
+<li>Choose “FTRL” or “Mirror-Prox” under “Learning rule”. Enter the “Step size” and the number of “Iterations”. The settings above give 160 updates, each with a step size of 0.15.</li>
+<li>Leave “Noise amplitude” at zero for deterministic play. Otherwise, enter the standard deviation of the payoff noise. Use the same “Seed” to repeat the calculation with the same sequence of shocks.</li>
+</ol>
+<p>GameSeer recalculates the graph as you change these settings. Click “Update graph” to return to the initial point, or “Calculation options” to open the “Data” tab.</p>
+</section>
+<section id="analysis" class="level2">
+<h4 class="anchored">Equilibria &amp; Rest Points</h4>
+<p>Click “Plot” and then “Data”. Under “Calculate”, use “Orbits” and “Rest points” to choose what to calculate. Turn on “Vector field” to see the direction of motion at a set of points.</p>
+<p><img role="img" aria-label="The Data tab for Jordan’s Matching Pennies lists one Nash equilibrium and nine replicator rest points." src="guide/analysis.png" loading="lazy" width="828" height="1072" class="img-fluid" style="width:46.0%" alt="The Data tab for Jordan’s Matching Pennies lists one Nash equilibrium and nine replicator rest points."></p>
+<p>In discrete time, “Deterministic fixed points” replaces “Rest points”. GameSeer calculates these with zero noise, regardless of the setting under “Dynamics”.</p>
+<p>Changing the dynamics leaves “Nash equilibria” unchanged. Click the eye next to either list to hide its points. A warning means the search may have missed some rest points or fixed points.</p>
+<p>In Jordan’s Matching Pennies, click on (0.5, 0.5, 0.5) under “Nash equilibria” and then “Play”. The violet dot should stay put. Try (0, 0, 0) under “Rest points”. All eight corners of the cube are rest points of the replicator dynamics, but only the center is a Nash equilibrium.</p>
+<p>Use one slider to select a point on a segment or curve, or two for a surface. In “Costly Signaling”, the “Nash segment” slider varies <em>y</em> from 0.8 to 1 with <em>p</em> and <em>q</em> both zero. Read off the coordinates at the bottom of the panel.</p>
+<p>“Decimals” changes the number of digits displayed. Click on a point to use its full precision. Typing in rounded coordinates may start the orbit slightly off the equilibrium.</p>
+<p>“View data” opens “Export” → “Data”. If playback or CSV download is disabled, check “Orbits” and look for warnings under “Plot” → “Data”.</p>
+</section>
+<section id="animation" class="level2">
+<h4 class="anchored">Animation</h4>
+<p><img role="img" aria-label="The Animation panel showing playback speed, loop playback, live coordinates, game selection and data inspection." src="guide/playback.png" loading="lazy" width="828" height="694" class="img-fluid" style="width:39.0%" alt="The Animation panel showing playback speed, loop playback, live coordinates, game selection and data inspection."></p>
+<p>Click on “Play” below the graph. Click again to pause, drag the time slider to inspect a particular instant or click the circular arrow to return to the initial point.</p>
+<p>Click on the speed (4× in our example) to change it. The button next to it switches looping on and off. You’ll find the same controls under “Animation”. Turn on “Live coordinates” to read off the current position. “Inspect data” takes you straight to “Export” → “Data”.</p>
+<p>Click on the wavy line above the plot (“Strategy history”) to see the probabilities as functions of time. Drag in the graph to change the time. Click on “Phase portrait” to return.</p>
+</section>
+<section id="labels" class="level2">
+<h4 class="anchored">Plot Labels</h4>
+<p>Click on “Style” and then “Labels”. Enter the desired labels and you should see them in the graph. You can also click on a label and edit it directly. Press “Enter” to accept or “Escape” to cancel.</p>
+<p><img role="img" aria-label="Style, Labels. The Title field, subscript and superscript notation, and Show title switch." src="guide/labels.png" loading="lazy" width="828" height="496" class="img-fluid" style="width:43.0%" alt="Style, Labels. The Title field, subscript and superscript notation, and Show title switch."></p>
+<p>Typing a title switches on “Show title”. To hide it, switch it off. For the square and the strategy history, turn on “Axis labels” and fill in “X axis” and “Y axis”. “Tick labels” controls the numbers on the axes. For the cube, use “Variable names” under “Strategy history” to rename <em>x</em>, <em>y</em> and <em>z</em>.</p>
+<p>Use <code>x_0</code> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math> and <code>p^{12}</code> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>12</mn></msup><annotation encoding="application/x-tex">p^{12}</annotation></semantics></math>. Enclose more than one character in braces, as you would in ordinary LaTeX. “Type size” sets the base size of the lettering in points.</p>
+</section>
+<section id="display" class="level2">
+<h4 class="anchored">Display</h4>
+<p>Click on “Layers” above the graph. Click the eye icon next to “Initial points”, for instance, to hide the markers and keep the orbits. Click “Focus on plot” to see the graph on its own. Press “Escape” to bring the panels back.</p>
+<p>To change the appearance of an orbit, go to the “Style” tab of the “Style” panel and choose a “Plot element”. For instance, select “Other orbits” and click “Dashed” to draw the other orbits with dashed lines. The highlighted orbit stays as it was. “Restore style” affects just this element. To reset the entire figure, including the camera and export settings, go to “Layout” and click on “Use figure defaults”.</p>
+<p>Use “Style” → “Arrows” to change the number, size and position of the arrowheads. To draw the vector field, choose a “Uniform grid” or put the vectors at your “Initial points”. The preference arrows and payoff differences have separate switches.</p>
+<p><img role="img" aria-label="The Projection panel with angles, zoom, signpost and Reset view." src="guide/camera.png" loading="lazy" width="496" height="676" class="img-fluid" style="width:36.0%" alt="The Projection panel with angles, zoom, signpost and Reset view."></p>
+<p>Drag the cube, the prism or the signpost at the bottom left to rotate the graph. Click “Camera” (the cube icon) to enter the polar and azimuthal angles in degrees. Press “Enter” after each entry. Adjust “Zoom” as needed. “Reset view” restores the original projection.</p>
+<p>Where curves overlap, try “Crossing gaps” or “Depth shading” under “Style” → “Depth cue”. The signpost stays out of the exported figure.</p>
+</section>
+<section id="save" class="level2">
+<h4 class="anchored">Saving and Opening a Game</h4>
+<p>To save your work, click “Save” at the top right of the window. GameSeer downloads a JSON file containing the game, dynamics, initial points, playback position and figure settings. Click “Open” and select this file to resume where you left off. Playback will be paused.</p>
+<p>“Save” applies payoff edits. For a list of points, click “Apply list” first. Your own games appear under “Your games” in this tab. Save each one separately.</p>
+</section>
+<section id="export" class="level2">
+<h4 class="anchored">Exporting the Graph</h4>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><img role="img" aria-label="Style, Layout. A custom canvas 100 mm wide and 100 mm high, with zero margins." src="guide/layout.png" loading="lazy" width="828" height="686" class="img-fluid" style="width:100.0%" alt="Style, Layout. A custom canvas 100 mm wide and 100 mm high, with zero margins."></p>
+</div><div class="column" style="width:45%;">
+<p><img role="img" aria-label="Export, Plot. Print layout is selected with a choice of PDF, SVG and PNG." src="guide/export.png" loading="lazy" width="828" height="726" class="img-fluid" style="width:100.0%" alt="Export, Plot. Print layout is selected with a choice of PDF, SVG and PNG."></p>
+</div>
+</div>
+<ol type="1">
+<li>Under “Style” → “Layout”, choose “Square” (150 × 150 mm), “Landscape” (216 × 150 mm) or “Custom”. To get the figure size shown above, switch off “Lock aspect ratio”, enter 100 for both dimensions and set “Margins” to 0%.</li>
+<li>Click “Export” → “Plot” and choose “Print layout” to preview the figure. Enter the file name. For a PDF, click “PDF” and then “Download PDF”. You can also select “SVG” or “PNG”. For a PNG, choose the resolution in dots per inch.</li>
+<li>To save the graph as it appears on the screen, choose “Current view” instead. Choose SVG or PNG. For PNG you can select 1×, 2× or 4×.</li>
+</ol>
+</section>
+<section id="data" class="level2">
+<h4 class="anchored">Exporting the Data</h4>
+<p>Choose “Export” → “Data” and select the “Contents”. To copy the data, click “Select all” and press Command-C or Ctrl-C. To download a file, use the button below the preview.</p>
+<ol type="1">
+<li>“Experiment settings” gives you the same JSON file as “Save”.</li>
+<li>“Highlighted trajectory” gives you a CSV file with the initial point and one row for each sampling interval or iteration.</li>
+<li>“Points and equilibria” and “Payoff arrays” give you the corresponding data as separate JSON files.</li>
+</ol>
+<p>“Movie” offers a preview only. Press “Escape” to leave “Export”.</p>
+</section>
+</section>
+<section id="terms-of-use" class="level1">
+<h3>Terms of Use and Citation</h3>
+<p>GameSeer is released under the <a href="https://www.gnu.org/licenses/gpl.html">GNU General Public License</a>: you can use it and you can modify its source at will, as long as you acknowledge the original author and agree to keep all future/modified copies of GameSeer free as well. If you use GameSeer for published work, my only request would be to include the citation below.</p>
+<blockquote>
+<p>P. Mertikopoulos. <em>GameSeer: Visualization Software for Game Dynamics</em>. Available under the GNU General Public License at <a href="https://gameseer-app.github.io/" class="uri">https://gameseer-app.github.io/</a>. Copyleft 2026.</p>
+</blockquote>
+<p><a href="guide/GameSeer.bib" download="GameSeer.bib">Bib entry:</a></p>
+<pre class="text"><code>@misc{GameSeer,
+  author = {Panayotis Mertikopoulos},
+  howpublished = {Available under the {GNU} General Public License at
+    \url{https://gameseer-app.github.io/}},
+  month = {Copyleft},
+  title = {{GameSeer}: {Visualization} software for game dynamics},
+  year = {2026}
+}</code></pre>
+</section>
+
+    </div>
+    <footer><span><span class="copyleft" role="img" aria-label="Copyleft">©</span> 2026 Panayotis Mertikopoulos. All wrongs reserved.</span><a href="#guide">Back to top</a></footer>
+  </article>
+  <dialog aria-label="Enlarged screenshot">
+    <button type="button" aria-label="Close screenshot">Close ×</button>
+  </dialog>
+</section>
+
+  </main>
+</div>
+
+    
+    <script defer src="/js/main.min.72821be656f6842e1810834b6234a6824a3db48c78ee6788fa7599ce4fdc6ab6.js" integrity="sha256-coIb5lb2hC4YEINLYjSmgko9tIx47meI&#43;nWZzk/carY="></script>
+
+  </body>
+</html>

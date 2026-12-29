@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>GameSeer</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+    <script type="module" crossorigin src="./assets/index-DMjoRoio.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/figures-BtUWs031.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-_2xdNLeb.css">
+  </head>
+  <body>
+    <div id="gs-hybrid-v2">
+      <svg aria-hidden="true" width="0" height="0" style="position: absolute; overflow: hidden">
+        <defs>
+          <symbol id="gs-focus" viewBox="0 0 24 24">
+            <path
+              d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"
+            />
+          </symbol>
+          <symbol id="gs-contract" viewBox="0 0 24 24">
+            <path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6" />
+          </symbol>
+          <symbol id="gs-axes" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="1" />
+            <path d="M9 3v18m6-18v18M3 9h18M3 15h18" />
+          </symbol>
+          <symbol id="gs-play" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke-width="1" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" />
+          </symbol>
+          <symbol id="gs-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7.5 5v14m9-14v14" /></symbol>
+          <symbol id="gs-rewind" viewBox="0 0 24 24"><path d="M3 9h6M3 3v6a9 9 0 1 1 0 6" /></symbol>
+          <symbol id="gs-eye" viewBox="0 0 24 24">
+            <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+            <circle cx="12" cy="12" r="3.3" />
+          </symbol>
+          <symbol id="gs-off" viewBox="0 0 24 24">
+            <path d="M3 3l18 18M6 7q-2 2-4 5 5 8 13 7M10 5q7-1 12 7l-3 4M9 10q-1 5 5 5" />
+          </symbol>
+          <symbol id="gs-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.7" /></symbol>
+          <symbol id="gs-layers" viewBox="0 0 24 24">
+            <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+          </symbol>
+          <symbol id="gs-photo" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m3 18 5-4 4 3 5-6 4 4" />
+          </symbol>
+          <symbol id="gs-compass" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="m8 16 2-6 6-2-2 6Z" />
+          </symbol>
+          <symbol id="gs-settings" viewBox="0 0 24 24">
+            <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+            <circle cx="8.5" cy="7" r="2.5" />
+            <circle cx="15.5" cy="17" r="2.5" />
+          </symbol>
+          <symbol id="gs-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+          <symbol id="gs-wave" viewBox="0 0 24 24">
+            <path d="M2 13h3q2 0 3-5t3 0l2 8q2 6 4 0l1-3q.7-2 2-2h2" />
+          </symbol>
+          <symbol id="gs-target" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            <path d="M12 1v4M12 19v4M1 12h4m14 0h4" />
+          </symbol>
+          <symbol id="gs-vector" viewBox="0 0 24 24">
+            <path d="m3 10 7-7M4 3h6v6M13 21l8-8m-6 0h6v6M2 21l18-18m-5 0h5v5" />
+          </symbol>
+          <symbol id="gs-matrix" viewBox="0 0 24 24">
+            <path d="M6 3H3v18h3m12 0h3V3h-3M8 8h1m6 0h1m-8 8h1m6 0h1" stroke-width="2" />
+          </symbol>
+          <symbol id="gs-box" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" /></symbol>
+          <symbol id="gs-braces" viewBox="0 0 24 24">
+            <path d="M9 3Q6 3 6 6V9Q6 12 3 12Q6 12 6 15V18Q6 21 9 21M15 3Q18 3 18 6V9Q18 12 21 12Q18 12 18 15V18Q18 21 15 21" />
+          </symbol>
+          <symbol id="gs-orbit" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="12" rx="10" ry="6.8" transform="rotate(-34 12 12)" />
+            <circle cx="18" cy="5.6" r="2" fill="currentColor" />
+          </symbol>
+          <symbol id="gs-caret" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+          <symbol id="gs-edit" viewBox="0 0 24 24">
+            <path d="M4 16 17 3Q18 2 19 3L21 5Q22 6 21 7L8 20 3 21ZM15 5l4 4M13 21h8" />
+          </symbol>
+          <symbol id="gs-export" viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4" />
+          </symbol>
+          <symbol id="gs-loop" viewBox="0 0 24 24">
+            <path d="m15 2 4 4-4 4M5 13V9a3 3 0 0 1 3-3h11M9 22l-4-4 4-4m10-3v4a3 3 0 0 1-3 3H5" />
+          </symbol>
+          <symbol id="gs-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+          <symbol id="gs-dice" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M8 8h.1m3.9 4h.1m3.9 4h.1" stroke-width="3" />
+          </symbol>
+          <symbol id="gs-cube" viewBox="0 0 24 24">
+            <path d="M2 7 12 2l10 5v10l-10 5-10-5ZM2 7l10 5 10-5m-10 5v10" />
+          </symbol>
+          <symbol id="gs-book" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16M12 4v16m4-15 5 14" /></symbol>
+          <symbol id="gs-animation" viewBox="0 0 24 24">
+            <rect x="2.5" y="4" width="19" height="16" rx="3" />
+            <path d="M10 8.5v7l5.5-3.5Z" />
+          </symbol>
+          <symbol id="gs-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+          <symbol id="gs-save" viewBox="0 0 24 24">
+            <path d="M4 3h12l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM8 3v6h7V3M7 21v-8h10v8" />
+          </symbol>
+          <symbol id="gs-open" viewBox="0 0 24 24">
+            <path d="M3 19V5a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v2M3 19h16l3-9H6Z" />
+          </symbol>
+          <symbol id="gs-help" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M9 9a3 3 0 1 1 4.5 2.6C12.5 12.2 12 12.6 12 14" />
+            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
+          </symbol>
+        </defs>
+      </svg>
+      <article class="gs-app gs-hybrid" aria-label="GameSeer hybrid workspace">
+        <header class="gs-top">
+          <div class="gs-brand">
+            <img src="./gameseer.svg" alt="GameSeer" />
+          </div>
+          <div class="gs-modes" role="group" aria-label="Workspace">
+            <button data-act="explore" aria-pressed="true">
+              <svg class="gs-i"><use href="#gs-compass" /></svg>Plot
+            </button>
+            <button data-act="experiment" aria-pressed="false">
+              <svg class="gs-i"><use href="#gs-animation" /></svg>Animation
+            </button>
+            <button data-act="figure" aria-pressed="false">
+              <svg class="gs-i"><use href="#gs-photo" /></svg>Style
+            </button>
+            <button data-act="export" aria-pressed="false">
+              <svg class="gs-i"><use href="#gs-export" /></svg>Export
+            </button>
+          </div>
+          <div class="gs-inline ga-end">
+            <input type="file" accept=".json,application/json" id="experiment-file" hidden />
+            <button
+              class="gs-action ga-file"
+              data-act="load"
+              aria-label="Open experiment"
+              title="Open experiment (.json)"
+            >
+              <svg class="gs-i"><use href="#gs-open" /></svg><span>Open</span>
+            </button>
+            <button
+              class="gs-action ga-file"
+              data-act="save"
+              aria-label="Save experiment"
+              title="Save experiment (.json)"
+            >
+              <svg class="gs-i"><use href="#gs-save" /></svg><span>Save</span>
+            </button>
+            <a
+              class="gs-action ga-file"
+              href="/#guide"
+              target="_blank"
+              rel="noopener"
+              aria-label="Help"
+              title="Open the User’s Guide in a new tab"
+            >
+              <svg class="gs-i" aria-hidden="true"><use href="#gs-help" /></svg><span>Help</span>
+            </a>
+          </div>
+        </header>
+        <div id="file-error" role="alert" hidden></div>
+        <div class="gs-work">
+          <main class="gs-main">
+            <div class="gs-tools">
+              <div class="gs-inline">
+                <button
+                  data-act="layers"
+                  class="gs-action ga-layers"
+                  aria-expanded="false"
+                  aria-label="Layers"
+                >
+                  <svg class="gs-i"><use href="#gs-layers" /></svg><span>Layers</span
+                  ><svg class="gs-i"><use href="#gs-chevron" /></svg>
+                </button>
+                <div class="ga-views" role="group" aria-label="Plot view">
+                  <button
+                    data-act="phase"
+                    aria-label="Phase portrait"
+                    data-tooltip="Phase portrait"
+                    aria-pressed="true"
+                  >
+                    <svg class="gs-i"><use href="#gs-orbit" /></svg>
+                  </button>
+                  <button
+                    data-act="history"
+                    aria-label="Strategy history"
+                    data-tooltip="Strategy history"
+                    aria-pressed="false"
+                  >
+                    <svg class="gs-i"><use href="#gs-wave" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gs-inline">
+                <button
+                  class="gs-action gs-plain"
+                  data-act="camera"
+                  aria-label="Camera"
+                  data-tooltip="Camera"
+                >
+                  <svg class="gs-i"><use href="#gs-cube" /></svg>
+                </button>
+                <button
+                  class="gs-action gs-plain"
+                  data-act="grid"
+                  aria-label="Grid"
+                  data-tooltip="Grid"
+                  aria-pressed="true"
+                >
+                  <svg class="gs-i"><use href="#gs-axes" /></svg>
+                </button>
+                <button
+                  class="gs-action gs-plain"
+                  data-act="focus"
+                  aria-label="Focus on plot"
+                  data-tooltip="Focus on plot"
+                >
+                  <svg class="gs-i"><use href="#gs-focus" /></svg>
+                </button>
+              </div>
+            </div>
+            <div data-part="phase">
+              <div class="gs-viewport">
+                <div class="gs-paper">
+                  <svg class="gs-chart" role="img" aria-label="GameSeer phase portrait"></svg>
+                  <div class="ga-annotations"></div>
+                </div>
+                <button
+                  type="button"
+                  class="ga-signpost"
+                  aria-label="Rotate axes"
+                  aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+                  hidden
+                >
+                  <svg aria-hidden="true"></svg>
+                </button>
+              </div>
+            </div>
+            <div class="ga-live" hidden></div>
+            <div class="ga-warning" hidden role="status"></div>
+            <div class="gs-transport" role="group" aria-label="Trajectory playback">
+              <button data-act="play" class="gs-action gs-play" aria-label="Play trajectory">
+                <svg class="gs-i"><use href="#gs-play" /></svg>
+              </button>
+              <button data-act="rewind" class="gs-action gs-plain" aria-label="Return to initial point">
+                <svg class="gs-i"><use href="#gs-rewind" /></svg>
+              </button>
+              <label class="gs-time"
+                ><span><i>t</i> = <output data-read="time">0.00</output></span
+                ><input
+                  type="range"
+                  data-var="time"
+                  min="0"
+                  max="20"
+                  step="0.01"
+                  value="0"
+                  aria-label="Simulation time"
+              /></label>
+              <span class="gs-end">20</span>
+              <button data-act="speed" class="gs-action gs-rate" aria-label="Playback speed, 1×">1×</button>
+              <button
+                class="gs-action gs-plain"
+                data-act="loop"
+                aria-label="Loop playback"
+                aria-pressed="false"
+                data-tooltip="Loop playback"
+              >
+                <svg class="gs-i"><use href="#gs-loop" /></svg>
+              </button>
+            </div>
+            <aside class="ga-fly" aria-label="View controls" hidden></aside>
+          </main>
+          <aside class="gs-rail ga-rail" aria-label="Plot settings">
+            <div class="ga-title"></div>
+            <nav class="ga-tabs" aria-label="Settings"></nav>
+            <div class="ga-page"></div>
+            <div role="status" aria-live="polite" class="ga-status" hidden></div>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>
