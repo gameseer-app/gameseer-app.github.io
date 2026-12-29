@@ -245,8 +245,8 @@
 <section id="using" class="level1">
 <h3>How do I use GameSeer?</h3>
 <p>First off, open <a href="app/">GameSeer</a> in your browser. You don’t need to install anything.</p>
-<p>The first time you launch GameSeer, you should see Jordan’s Matching Pennies with the “Layout” panel to the right of the graph. If you’ve used GameSeer before, you may find your last game waiting for you.</p>
-<p>To reproduce the screen below, open <a href="app/?portrait=jordans-matching-pennies">Jordan’s Matching Pennies</a> and click on “Plot”.</p>
+<p>GameSeer opens on “Plot” with the “Game” panel selected. The first time you launch it, you’ll see Jordan’s Matching Pennies. On later visits, you may find your last game waiting for you. Refreshing the page keeps the current panel open.</p>
+<p>To reproduce the screen below, open <a href="app/?portrait=jordans-matching-pennies">Jordan’s Matching Pennies</a>.</p>
 <p><img role="img" aria-label="GameSeer with Jordan’s Matching Pennies selected. The phase portrait and playback controls are on the left. The payoff matrix, dynamics and initial point are on the right." src="guide/workspace.png" loading="lazy" width="2530" height="1600" class="img-fluid" style="width:100.0%" alt="GameSeer with Jordan’s Matching Pennies selected. The phase portrait and playback controls are on the left. The payoff matrix, dynamics and initial point are on the right."></p>
 <p>The three sliders under “Initial point” give the probabilities with which the players choose Bottom, Right and Back. Move one of them and click the play button below the graph. The violet dot follows the orbit starting at the point you chose.</p>
 <p>You can also get the payoff tables shown above by clicking on “Plot” → “Games” → “2×2×2” → “Jordan’s Matching Pennies”. Selecting a game this way keeps your choice of dynamics.</p>
@@ -315,23 +315,25 @@
 <p>If you choose “Continuous”, you have the following controls.</p>
 <ol type="1">
 <li>Choose the dynamics from the menu. The equations appear under “Equations of motion”.</li>
-<li>For “Replicator”, “Smith” and “BNN” (Brown–von Neumann–Nash), you can go straight to the time settings.</li>
+<li>For “Replicator”, “Smith”, “BNN” (Brown–von Neumann–Nash) and “Projection”, go straight to the time settings.</li>
 <li>For “Regularized Replicator”, enter the “Regularization weight λ”. Setting it to zero gives the ordinary replicator dynamics. For “Imitative Logit” and “Logit”, set the “Temperature T” between 0.01 and 100.</li>
 <li>“Time horizon” tells GameSeer how long to follow the solution. “Samples” divides this time into equal intervals for plotting and export. Here you get the initial point and 400 more points up to time 20. Try “Games” → “3×2” → “Costly Signaling” with a time horizon of 60.</li>
 </ol>
 <p>“Custom” lets you type in and save the components of a vector field. GameSeer does not yet evaluate these expressions.</p>
 <p>If you choose “Discrete”, proceed as follows.</p>
 <ol type="1">
-<li>Choose “FTRL” or “Mirror-Prox” under “Learning rule”. Enter the “Step size” and the number of “Iterations”. The settings above give 160 updates, each with a step size of 0.15.</li>
-<li>Leave “Noise amplitude” at zero for deterministic play. Otherwise, enter the standard deviation of the payoff noise. Use the same “Seed” to repeat the calculation with the same sequence of shocks.</li>
+<li>Choose “FTRL”, “Mirror-Prox” or “Projected Gradient” under “Learning rule”. Set “Step size” and “Iterations” (0.15 and 160 above).</li>
+<li>“Noise amplitude” sets the standard deviation of payoff noise. Use zero for deterministic play or repeat the same “Seed” to replay the same shocks.</li>
 </ol>
-<p>GameSeer recalculates the graph as you change these settings. Click “Update graph” to return to the initial point, or “Calculation options” to open the “Data” tab.</p>
+<p>“Projection” removes any outward motion at the boundary. “Projected Gradient” takes a simultaneous step up each player’s payoff gradient and projects each strategy back onto its simplex. In both cases an action can disappear and later return.</p>
+<p>The graph updates automatically. “Update graph” returns to the start. “Calculation options” opens “Data”.</p>
 </section>
 <section id="analysis" class="level2">
 <h4 class="anchored">Equilibria &amp; Rest Points</h4>
 <p>Click “Plot” and then “Data”. Under “Calculate”, use “Orbits” and “Rest points” to choose what to calculate. Turn on “Vector field” to see the direction of motion at a set of points.</p>
 <p><img role="img" aria-label="The Data tab for Jordan’s Matching Pennies lists one Nash equilibrium and nine replicator rest points." src="guide/analysis.png" loading="lazy" width="828" height="1072" class="img-fluid" style="width:46.0%" alt="The Data tab for Jordan’s Matching Pennies lists one Nash equilibrium and nine replicator rest points."></p>
-<p>In discrete time, “Deterministic fixed points” replaces “Rest points”. GameSeer calculates these with zero noise, regardless of the setting under “Dynamics”.</p>
+<p>In discrete time, GameSeer calculates “Deterministic fixed points” with noise set to zero.</p>
+<p>The rest points of “Projection” and the fixed points of noiseless “Projected Gradient” are exactly the Nash equilibria. “Projection drift” shows the continuous field in discrete time.</p>
 <p>Changing the dynamics leaves “Nash equilibria” unchanged. Click the eye next to either list to hide its points. A warning means the search may have missed some rest points or fixed points.</p>
 <p>In Jordan’s Matching Pennies, click on (0.5, 0.5, 0.5) under “Nash equilibria” and then “Play”. The violet dot should stay put. Try (0, 0, 0) under “Rest points”. All eight corners of the cube are rest points of the replicator dynamics, but only the center is a Nash equilibrium.</p>
 <p>Use one slider to select a point on a segment or curve, or two for a surface. In “Costly Signaling”, the “Nash segment” slider varies <em>y</em> from 0.8 to 1 with <em>p</em> and <em>q</em> both zero. Read off the coordinates at the bottom of the panel.</p>
