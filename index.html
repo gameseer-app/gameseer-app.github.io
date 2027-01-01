@@ -315,11 +315,11 @@
 <p>If you choose “Continuous”, you have the following controls.</p>
 <ol type="1">
 <li>Choose the dynamics from the menu. The equations appear under “Equations of motion”.</li>
-<li>For “Replicator”, “Smith”, “BNN” (Brown–von Neumann–Nash) and “Projection”, go straight to the time settings.</li>
+<li>Skip step 3 for “Replicator”, “Smith”, “BNN” (Brown–von Neumann–Nash) or “Projection”.</li>
 <li>For “Regularized Replicator”, enter the “Regularization weight λ”. Setting it to zero gives the ordinary replicator dynamics. For “Imitative Logit” and “Logit”, set the “Temperature T” between 0.01 and 100.</li>
-<li>“Time horizon” tells GameSeer how long to follow the solution. “Samples” divides this time into equal intervals for plotting and export. Here you get the initial point and 400 more points up to time 20. Try “Games” → “3×2” → “Costly Signaling” with a time horizon of 60.</li>
+<li>“Time horizon” sets how long to follow the orbit. “Samples” divides this time into equal intervals for plotting and export. Choose 50 to 1,000 samples in any game. The default is 400. Try “Games” → “3×2” → “Costly Signaling” with a time horizon of 60.</li>
 </ol>
-<p>“Custom” lets you type in and save the components of a vector field. GameSeer does not yet evaluate these expressions.</p>
+<p>“Custom” lets you save a vector field as text. GameSeer doesn’t evaluate it yet.</p>
 <p>If you choose “Discrete”, proceed as follows.</p>
 <ol type="1">
 <li>Choose “FTRL”, “Mirror-Prox” or “Projected Gradient” under “Learning rule”. Set “Step size” and “Iterations” (0.15 and 160 above).</li>
@@ -327,6 +327,7 @@
 </ol>
 <p>“Projection” removes any outward motion at the boundary. “Projected Gradient” takes a simultaneous step up each player’s payoff gradient and projects each strategy back onto its simplex. In both cases an action can disappear and later return.</p>
 <p>The graph updates automatically. “Update graph” returns to the start. “Calculation options” opens “Data”.</p>
+<p>If an automatic orbit calculation takes more than about four seconds, GameSeer stops it and shows a warning. Try a shorter time horizon or fewer initial points, or click “Run anyway” to retry without a time limit. The tab may be unresponsive until the calculation finishes.</p>
 </section>
 <section id="analysis" class="level2">
 <h4 class="anchored">Equilibria &amp; Rest Points</h4>
@@ -388,7 +389,7 @@
 <p>Choose “Export” → “Data” and select the “Contents”. To copy the data, click “Select all” and press Command-C or Ctrl-C. To download a file, use the button below the preview.</p>
 <ol type="1">
 <li>“Experiment settings” gives you the same JSON file as “Save”.</li>
-<li>“Highlighted trajectory” gives you a CSV file with the initial point and one row for each sampling interval or iteration.</li>
+<li>“Highlighted trajectory” gives you a CSV file with the initial point and one row for each sampling interval or iteration. With 1,000 samples, you get 1,001 data rows.</li>
 <li>“Points and equilibria” and “Payoff arrays” give you the corresponding data as separate JSON files.</li>
 </ol>
 <p>“Movie” offers a preview only. Press “Escape” to leave “Export”.</p>
