@@ -8,6 +8,7 @@
 .opening h1 img { width:min(100%,5.35em); height:auto; margin:0 }
 .opening p { color:#43536a; font-size:clamp(19px,1.85vw,25px); margin:22px 0 34px; line-height:1.5; letter-spacing:-.015em; max-width:22em; text-wrap:balance }
 .gs-actions .gs-guide { color:#253950 }
+.gs-credit { display:block; margin-top:14px; color:#56667c; font-size:14px }
 .gs-picker { grid-template-columns:repeat(4,1fr); gap:8px; margin:auto; width:min(100%,440px) }
 .gs-picker label { grid-row:2; color:#000; font-size:14px; font-weight:560; border-bottom:2px solid #e6ebf0; padding:10px 0 }
 .gs-picker label span { display:none }
@@ -30,7 +31,7 @@
 /* Ananke's navy and screen blend, using the original GameSeer figure exports. */
 :is(.hextra-night,.hextra-splash) .opening { color:white; background:var(--gs-navy); --gs-line:#7791a5 }
 :is(.hextra-night,.hextra-splash) .opening h1 img { background:white; padding:.15em .24em; border-radius:8px }
-:is(.hextra-night,.hextra-splash) .intro p { color:#deedf9 }
+:is(.hextra-night,.hextra-splash) .intro :is(p,.gs-credit) { color:#deedf9 }
 :is(.hextra-night,.hextra-splash) .gs-guide { color:white }
 :is(.hextra-night,.hextra-split) .gs-preview img,.hextra-splash .opening::after {
   filter:invert(1) hue-rotate(168deg) brightness(1.7); mix-blend-mode:screen;
