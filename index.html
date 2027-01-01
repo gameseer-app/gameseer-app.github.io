@@ -331,14 +331,20 @@
 </section>
 <section id="analysis" class="level2">
 <h4 class="anchored">Equilibria &amp; Rest Points</h4>
-<p>Open “Plot” → “Data”. Under “Calculate”, select “Orbits” and “Rest points”. Turn on “Vector field” to see the direction of motion.</p>
-<p><img role="img" aria-label="The Data tab for Jordan’s Matching Pennies lists one Nash equilibrium and nine replicator rest points." src="guide/analysis.png" loading="lazy" width="828" height="1072" class="img-fluid" style="width:46.0%" alt="The Data tab for Jordan’s Matching Pennies lists one Nash equilibrium and nine replicator rest points."></p>
+<p>Open “Plot” → “Data”. Under “Calculate”, select “Orbits”, “Rest points” or “Vector field”. Nash and sink equilibria depend only on the payoffs.</p>
+<div class="columns">
+<div class="column" style="width:44%;">
+<p><img role="img" aria-label="The Data tab for Jordan’s Matching Pennies shows the mixed Nash equilibrium, a sink of six pure profiles and nine Replicator rest points." src="guide/sinks.png" loading="lazy" width="826" height="1080" class="img-fluid" style="width:100.0%" alt="The Data tab for Jordan’s Matching Pennies shows the mixed Nash equilibrium, a sink of six pure profiles and nine Replicator rest points."></p>
+</div><div class="column" style="width:51%;">
+<p><img role="img" aria-label="The emerald six-edge sink in Jordan’s Matching Pennies. Blue rings mark the eight Replicator rest points at the corners. The red dot at the center is Nash." src="guide/jordan-sink.png" loading="lazy" width="964" height="1004" class="img-fluid" style="width:100.0%" alt="The emerald six-edge sink in Jordan’s Matching Pennies. Blue rings mark the eight Replicator rest points at the corners. The red dot at the center is Nash."></p>
+</div>
+</div>
 <p>“Deterministic fixed points” use zero noise. For “Projected Gradient” they coincide with the Nash equilibria, as do the rest points of “Projection” and “Best Response”. “Projection drift” shows the continuous field in discrete time.</p>
 <p>“Best Response” draws one reproducible trajectory per start and warns when it finds multiple continuations. At Nash equilibria it stays put.</p>
-<p>Changing dynamics preserves “Nash equilibria”. Click the eye next to a list to hide its points. GameSeer flags incomplete searches for rest points or fixed points.</p>
-<p>In Jordan’s Matching Pennies, choose (0.5, 0.5, 0.5) under “Nash equilibria” and click “Play”. The violet dot stays put. Try (0, 0, 0) under “Rest points”. All eight corners are Replicator rest points. Only the center is Nash.</p>
+<p>Click the eye next to “Sink equilibria” to show the <a href="https://arxiv.org/pdf/2608.13810#page=7">minimal sets closed under better replies</a>. Ties count both ways. GameSeer highlights their vertices and edges and shades complete faces. In symmetric games the triangle shows only symmetric mixtures.</p>
+<p>In Jordan’s Matching Pennies the sink traces six emerald edges. All eight corners are Replicator rest points (blue rings). Only the center is Nash (red dot). Select it and click “Play”. The violet dot stays put.</p>
 <p>Use one slider for a curve or segment and two for a surface. In “Costly Signaling”, the “Nash segment” slider varies <em>y</em> from 0.8 to 1 with <em>p</em> and <em>q</em> both zero. Coordinates appear below.</p>
-<p>“Decimals” sets display precision. Click a point to use its full precision. Typing rounded coordinates may start the orbit slightly off equilibrium.</p>
+<p>“Decimals” sets display precision. Click a point for full precision. Rounding can move it off equilibrium. GameSeer flags incomplete searches for rest points or fixed points.</p>
 <p>“View data” opens “Export” → “Data”. If playback or CSV download is disabled, check “Orbits” and look for warnings under “Plot” → “Data”.</p>
 </section>
 <section id="animation" class="level2">
@@ -390,7 +396,7 @@
 <ol type="1">
 <li>“Experiment settings” gives you the same JSON file as “Save”.</li>
 <li>“Highlighted trajectory” gives you a CSV file with the initial point and one row for each sampling interval or iteration. With 1,000 samples, you get 1,001 data rows.</li>
-<li>“Points and equilibria” and “Payoff arrays” give you the corresponding data as separate JSON files.</li>
+<li>“Points and equilibria” includes each sink’s pure profiles and span. “Payoff arrays” gives the game matrices. Both files use JSON.</li>
 </ol>
 <p>“Movie” offers a preview only. Press “Escape” to leave “Export”.</p>
 </section>
