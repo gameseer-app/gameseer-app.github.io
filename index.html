@@ -196,6 +196,7 @@
 <li><a href="#payoffs" id="toc-payoffs">Game Panel</a></li>
 <li><a href="#points" id="toc-points">Initial Points</a></li>
 <li><a href="#dynamics" id="toc-dynamics">Dynamics &amp; Calculations</a></li>
+<li><a href="#ftrl" id="toc-ftrl">Continuous FTRL</a></li>
 <li><a href="#analysis" id="toc-analysis">Equilibria &amp; Rest Points</a></li>
 <li><a href="#animation" id="toc-animation">Animation</a></li>
 <li><a href="#labels" id="toc-labels">Plot Labels</a></li>
@@ -313,21 +314,39 @@
 <p><img role="img" aria-label="Discrete time with Hedge selected, step size 0.15, 160 iterations and zero noise." src="guide/steps.png" loading="lazy" width="828" height="668" class="img-fluid" style="width:100.0%" alt="Discrete time with Hedge selected, step size 0.15, 160 iterations and zero noise."></p>
 </div>
 </div>
-<p>For “Continuous” time, follow these steps.</p>
+<p>In “Continuous” time, choose the dynamics to see the equations of motion.</p>
 <ol type="1">
-<li>Choose the dynamics to see the equations of motion. “Replicator”, “Projection”, “Best-Response”, “BNN” (Brown–von Neumann–Nash) and “Smith” need no parameters.</li>
+<li>“Replicator”, “Projection”, “Best-Response”, “BNN” and “Smith” need no parameters. For <a href="#ftrl">FTRL</a>, choose a “Regularizer”.</li>
 <li>For “Regularized replicator”, set the “Regularization weight λ”. Zero recovers Replicator. For “Logit” and “Imitative logit”, set “Temperature T” between 0.01 and 100.</li>
 <li>Set “Time horizon” and divide it into 50 to 1,000 equal intervals with “Samples” (default 400). Try “Games” → “3×2” → “Costly Signaling” with a horizon of 60.</li>
 </ol>
 <p>“Best-Response” moves toward a payoff-maximizing mixture. At ties it selects the closest feasible response across all shares. In the cube, GameSeer flags approximations of rapid cycles.</p>
-<p>If you choose “Discrete”, proceed as follows.</p>
+<p>In “Discrete” time, choose a learning rule.</p>
 <ol type="1">
-<li>Choose “Hedge (Exponential weights)”, “Hedge-Prox (Hedge + Mirror-Prox)” or “Projected Gradient” under “Learning rule”. Set “Step size” and “Iterations”.</li>
+<li>Choose “Hedge (Exponential weights)”, “Entropic Mirror-Prox” or “Projected Gradient” under “Learning rule”. Set “Step size” and “Iterations”.</li>
 <li>“Noise amplitude” sets the standard deviation of payoff noise. Use zero for deterministic play or repeat the same “Seed” to replay the same shocks.</li>
 </ol>
 <p>“Projection” removes any outward motion at the boundary. “Projected Gradient” takes a simultaneous step up each player’s payoff gradient and projects each strategy back onto its simplex. In both cases an action can disappear and later return.</p>
 <p>The graph updates automatically. “Update graph” returns to the start. “Calculation options” opens “Data”.</p>
 <p>GameSeer stops automatic orbit calculations after about four seconds. Shorten the horizon, use fewer initial points or click “Run anyway” to retry without a time limit. The tab may be unresponsive until the calculation finishes.</p>
+</section>
+<section id="ftrl" class="level2">
+<h4 class="anchored">Continuous FTRL</h4>
+<p>Open “Plot” → “Dynamics”, choose “Continuous” and select “Follow the Regularized Leader (FTRL)”. Change the “Regularizer” to compare how players turn accumulated payoffs into strategies. You can also change the regularizer directly in the “Game” panel.</p>
+<p><strong>Entropic</strong> gives exactly the replicator dynamics. Try switching between the two in “Matching Pennies”. The orbits should coincide.</p>
+<p><strong>Tsallis-1/2</strong> and <strong>Log-barrier</strong> give less weight to rare actions. For an action played with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, the weights are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">z^{3/2}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mn>2</mn></msup><annotation encoding="application/x-tex">z^2</annotation></semantics></math>, respectively. Under all three choices, an action that starts with zero probability stays absent.</p>
+<p><strong>Euclidean</strong> lets an action disappear and return. Each player’s scores start at the initial probabilities. The scores accumulate payoffs even while an action is absent. Projecting the scores onto the probability simplex gives the strategy at each instant.</p>
+<p>Two orbits can reach the same boundary point with different scores and leave it at different times. This is why GameSeer draws the Euclidean FTRL vector field only in the interior. The rest points shown under “Data” are the Nash equilibria.</p>
+<p><strong>Try it.</strong> Create a 2×2 game with the following payoff matrices for Players 1 and 2, respectively.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+A = \begin{pmatrix}0 &amp; 0 \\ -1 &amp; 1\end{pmatrix}
+\qquad
+B = \begin{pmatrix}0 &amp; 1 \\ 0 &amp; 1\end{pmatrix}
+</annotation></semantics></math></p>
+<p>Choose “Euclidean”, set the initial point to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.09</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.09, 0)</annotation></semantics></math> and the time horizon to 2.5. Switch to “Strategy history”. The probability of Bottom falls to zero at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">t=0.2</annotation></semantics></math>. Bottom becomes the better action just after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>, but its score only catches up enough for it to return at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1.8</mn></mrow><annotation encoding="application/x-tex">t=1.8</annotation></semantics></math>. Switch to “Projection” to see Bottom return as soon as it becomes the better action.</p>
+<p><strong>Custom</strong> lets you enter a kernel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta(z)</annotation></semantics></math> for the regularizer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(x)=\sum_i \theta(x_i)</annotation></semantics></math>. Type <code>z log(z) + 0.5 z^2</code> and click “Apply”. Pressing “Enter” also applies the expression. “Save” records the last applied kernel.</p>
+<p>Combine positive multiples of <code>z log(z)</code>, <code>-log(z)</code>, <code>-sqrt(z)</code> and convex power terms such as <code>-z^0.7</code> or <code>z^1.5</code>. For example, <code>4z - 4 sqrt(z)</code> reproduces Tsallis-1/2. GameSeer accepts only kernels it can verify as convex and steep, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>θ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta&#39;(z)</annotation></semantics></math> tending to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math> as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> tends to zero. If it rejects an expression, the plot stays unchanged.</p>
+<p>See <a href="https://arxiv.org/pdf/1407.6267">Mertikopoulos and Sandholm (2016)</a> for the equations and normalizations.</p>
 </section>
 <section id="analysis" class="level2">
 <h4 class="anchored">Equilibria &amp; Rest Points</h4>
@@ -365,7 +384,7 @@
 <h4 class="anchored">Display</h4>
 <p>Click on “Layers” above the graph. Click the eye icon next to “Initial points”, for instance, to hide the markers and keep the orbits. Click “Focus on plot” to see the graph on its own. Press “Escape” to bring the panels back.</p>
 <p>To change the appearance of an orbit, go to the “Style” tab of the “Style” panel and choose a “Plot element”. For instance, select “Other orbits” and click “Dashed” to draw the other orbits with dashed lines. The highlighted orbit stays as it was. “Restore style” affects just this element. To reset the entire figure, including the camera and export settings, go to “Layout” and click on “Use figure defaults”.</p>
-<p>Use “Style” → “Arrows” to change the number, size and position of the arrowheads. To draw the vector field, choose a “Uniform grid” or put the vectors at your “Initial points”. In discrete time, Hedge and Hedge-Prox show the “Replicator field” and Projected Gradient shows the “Projection field”. The preference arrows and payoff differences have separate switches.</p>
+<p>Use “Style” → “Arrows” to change the number, size and position of the arrowheads. To draw the vector field, choose a “Uniform grid” or put the vectors at your “Initial points”. In discrete time, Hedge and Entropic Mirror-Prox show the “Replicator field” and Projected Gradient shows the “Projection field”. The preference arrows and payoff differences have separate switches.</p>
 <p><img role="img" aria-label="The Projection panel with tilt, azimuth, roll, zoom, signpost and Reset view." src="guide/camera.png" loading="lazy" width="496" height="796" class="img-fluid" style="width:36.0%" alt="The Projection panel with tilt, azimuth, roll, zoom, signpost and Reset view."></p>
 <p>Drag the cube, prism or signpost in any direction, even when looking straight down or up. Click “Camera” (the cube icon) to adjust zoom or enter angles from 0° to 360°. “Roll angle” turns the plot clockwise without changing the viewing direction. Press “Enter” after each entry. “Reset view” restores the original projection.</p>
 <p>Where curves overlap, try “Crossing gaps” or “Depth shading” under “Style” → “Depth cue”. The signpost stays out of the exported figure.</p>
